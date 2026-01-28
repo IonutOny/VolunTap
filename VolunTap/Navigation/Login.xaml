@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:controls="clr-namespace:VolunTap.Resources.ReusableClasses"
+             x:Class="VolunTap.Navigation.Login">
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="White" StatusBarStyle="DarkContent"/>
+    </ContentPage.Behaviors>
+    <ScrollView x:Name="MainScrollView">
+            <VerticalStackLayout Spacing="15" VerticalOptions="FillAndExpand">
+                <!-- Background Image -->
+                <Grid Padding="0" VerticalOptions="Start" HorizontalOptions="FillAndExpand">
+                    <Image Aspect="AspectFill" Source="bgtest2.png" HeightRequest="250"/>
+                    <Grid BackgroundColor="#30a785" Opacity="0.5"/>
+                    <Grid ColumnDefinitions="Auto,Auto" HorizontalOptions="Center" VerticalOptions="Center">
+                        <!-- Logo Icon -->
+                        <Border Background="Transparent"
+                            Stroke="Transparent">
+                            <Border.Shadow>
+                                <Shadow Brush="Black"
+                                    Opacity="0.35"
+                                    Offset="5,5"
+                                    Radius="10"/>
+                            </Border.Shadow>
+                            <Image Aspect="AspectFit"
+                       HeightRequest="120"
+                       Source="logopng.png"
+                       Grid.Column="0"/>
+                        </Border>
+                        <Label Text="VOLUNTAP"
+                           x:Name="LogoTitle"
+                           TextColor="White"
+                           FontSize="38"
+                           FontAttributes="Bold"
+                           FontFamily="LatoBold"
+                           Grid.Column="1"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Start"
+                           Padding="0, 0, 15, 0">
+                            <Label.Shadow>
+                                <Shadow Brush="Black"
+                                    Opacity="0.35"
+                                    Offset="5,5"
+                                    Radius="10"/>
+                            </Label.Shadow>
+                        </Label>
+                    </Grid>
+                </Grid>
+                <Grid Grid.Row="1">
+                    <RoundRectangle
+                    Margin="-5, -30, -5, -2"
+                    CornerRadius="30,30,0,0"
+                    Fill="White"
+                    />
+                    <VerticalStackLayout Margin="30, 0, 30, 0" Spacing="15">
+                        <Label Text="Autentificare"
+                               FontFamily="LatoBold"
+                               FontSize="16"
+                               FontAttributes="Bold" />
+                        <!-- Entry pentru mesajul de eroare -->
+                        <Grid Grid.Column="1">
+                            <Border x:Name="ErrorMessageBorder"
+                        IsVisible="False"
+                        x:FieldModifier="public"
+                        BackgroundColor="Transparent"
+                        Stroke="Red"
+                        StrokeShape="RoundRectangle 5"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Center">
+                                <Border.Padding>
+                                    <OnPlatform x:TypeArguments="Thickness">
+                                        <On Platform="Android"
+                                    Value="10, 0, 10, 0"/>
+                                    </OnPlatform>
+                                </Border.Padding>
+                                <Entry VerticalOptions="Center"
+                              HorizontalOptions="Center"
+                              WidthRequest="300"
+                              IsVisible="False"
+                              x:Name="ErrorMessageEntry"
+                              FontFamily="LatoBold"     
+                              ClearButtonVisibility="Never"
+                              TextColor="Black"
+                              FontSize="12"
+                              IsEnabled="False"/>
+                            </Border>
+                        </Grid>
+                        <!-- Câmp pentru username -->
+                        <Grid>
+                            <Border x:Name="UsernameBorder"
+                        x:FieldModifier="public"
+                        BackgroundColor="Transparent"
+                        Stroke="Black"
+                        StrokeShape="RoundRectangle 5"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Center">
+                                <Border.Padding>
+                                    <OnPlatform x:TypeArguments="Thickness">
+                                        <On Platform="Android"
+                                         Value="10, 0, 10, 0"/>
+                                    </OnPlatform>
+                                </Border.Padding>
+                                <Entry VerticalOptions="Center"
+                           HorizontalOptions="Center"
+                           WidthRequest="300"
+                           HeightRequest="50"
+                           x:Name="UsernameEntry"
+                           TextChanged="OnTextChanged"
+                           ClearButtonVisibility="WhileEditing"
+                           Placeholder="Username"
+                           Focused="OnUsernameFocused"
+                           TextColor="Black"
+                           FontSize="18"
+                           FontFamily="LatoBold"/>
+                            </Border>
+                        </Grid>
+                        <!-- Câmp pentru password -->
+                        <!-- Entry pentru parolă -->
+                        <Grid>
+                            <Border x:Name="PasswordBorder"
+                        x:FieldModifier="public"
+                        BackgroundColor="Transparent"
+                        Stroke="Black"
+                        StrokeShape="RoundRectangle 5"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Center">
+                                <Border.Padding>
+                                    <OnPlatform x:TypeArguments="Thickness">
+                                        <On Platform="Android"
+                                    Value="10, 0, 10, 0"/>
+                                    </OnPlatform>
+                                </Border.Padding>
+                                <Grid>
+                                    <!-- Entry Parola -->
+                                    <Entry VerticalOptions="Center"
+                           HorizontalOptions="Center"
+                           WidthRequest="300"
+                           HeightRequest="50"
+                           x:Name="PasswordEntry"
+                           ClearButtonVisibility="Never"
+                           Placeholder="Password"
+                           TextChanged="OnTextChanged"
+                           Focused="OnPasswordFocused"
+                           TextColor="Black"
+                           FontSize="18"
+                           FontFamily="LatoBold"
+                           IsPassword="True"
+                           IsVisible="True"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <!-- Text pentru Recuperare Parola -->
+                    <Label
+                        Text="Ai uitat parola?"
+                        FontFamily="LatoBold"
+                        FontSize="14"
+                        HorizontalOptions="Start"
+                        HorizontalTextAlignment="Start"
+                        FontAttributes="Bold"
+                        TextColor="CadetBlue"
+                        Margin="17, 0, 0, 0"
+                        GestureRecognizers="{TapGestureRecognizer Tapped='RecoverPassword'}"/>
+                    <!-- Buton pentru autentificare -->
+                        <Button 
+                        x:Name="LoginBtn"
+                        Text="Autentificare"
+                        FontSize="18"
+                        CornerRadius="10"
+                        BackgroundColor="#30a785"
+                        TextColor="Gray"
+                        Clicked="OnLoginClicked"
+                        WidthRequest="300"
+                        HeightRequest="50"                
+                        IsEnabled="False"
+                        FontFamily="LatoBold"
+                        Margin="0, 10, 0, 0"/>
+
+                        <!-- Text pentru înregistrare -->
+                        <Label 
+                            Text="Nu ai un cont?"
+                            FontFamily="LatoBold"                       
+                            FontSize="14"
+                            HorizontalOptions="Center" />
+                        <Label 
+                            Text="Înregistrează-te"
+                            FontSize="14"
+                            FontFamily="LatoBold"
+                            HorizontalOptions="Center"
+                            TextColor="Blue"
+                            FontAttributes="Bold"
+                            GestureRecognizers="{TapGestureRecognizer Tapped='RegisterAccount'}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+</ContentPage>

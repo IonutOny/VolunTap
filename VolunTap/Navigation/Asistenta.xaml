@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VolunTap.Navigation.Asistenta"
+             Title="Asistenta">
+    <Grid RowDefinitions="*,Auto,Auto" Padding="0,40,0,0">
+        <!-- Istoric Chat -->
+        <ScrollView x:Name="ChatScroll" Grid.Row="0">
+            <StackLayout x:Name="ChatStack" Spacing="12" Padding="20,10,20,10"/>
+        </ScrollView>
+
+        <!-- Separator -->
+        <BoxView HeightRequest="1" BackgroundColor="#EEE" Grid.Row="1" />
+
+        <!-- Zona pentru scris + buton send -->
+        <Grid Grid.Row="2" Padding="12,8" ColumnDefinitions="*,Auto" BackgroundColor="#FFF">
+            <Entry x:Name="MessageEntry"
+                   Placeholder="Scrie problema ta..."
+                   VerticalOptions="Center"
+                   ReturnType="Send"
+                   Completed="OnSendClicked"/>
+            <ImageButton x:Name="SendButton"
+                         Clicked="OnSendClicked"
+                         Source="sendbutton2.png"
+                         WidthRequest="40"
+                         HeightRequest="40"
+                         BackgroundColor="Transparent"
+                         Grid.Column="1" />
+        </Grid>
+    </Grid>
+</ContentPage>

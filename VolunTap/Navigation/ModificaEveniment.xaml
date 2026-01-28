@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VolunTap.Navigation.ModificaEveniment"
+             Title="ModificaEveniment">
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="15">
+
+            <!-- Titlu Eveniment -->
+            <Grid>
+                <!-- Titlu Eveniment Border -->
+                <Border x:Name="EventTitleBorder"
+                     x:FieldModifier="public"
+                     BackgroundColor="Transparent"
+                     Stroke="Black"
+                     StrokeShape="RoundRectangle 5"
+                     VerticalOptions="Center"
+                     HorizontalOptions="Center">
+                    <Border.Padding>
+                        <OnPlatform x:TypeArguments="Thickness">
+                            <On Platform="Android"
+                             Value="10, 0, 10, 0"/>
+                        </OnPlatform>
+                    </Border.Padding>
+                    <!-- Titlu Eveniment Entry -->
+                    <Entry x:Name="TitluEntry"
+                       Placeholder="Titlu Eveniment"
+                       ClearButtonVisibility="WhileEditing"
+                       FontSize="18"
+                       WidthRequest="350"
+                       HeightRequest="50"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       TextColor="Black"
+                       FontFamily="LatoBold"/>
+                </Border>
+            </Grid>
+
+            <!-- Descriere Eveniment -->
+            <Grid>
+                <!-- Descriere Eveniment Border -->
+                <Border x:Name="EventDescriptionBorder"
+                     x:FieldModifier="public"
+                     BackgroundColor="Transparent"
+                     Stroke="Black"
+                     StrokeShape="RoundRectangle 5"
+                     VerticalOptions="Center"
+                     HorizontalOptions="Center">
+                    <Border.Padding>
+                        <OnPlatform x:TypeArguments="Thickness">
+                            <On Platform="Android"
+                             Value="10, 0, 10, 0"/>
+                        </OnPlatform>
+                    </Border.Padding>
+                    <!-- Descriere Eveniment Editor -->
+                    <Editor x:Name="EditorDescriere"
+                       Placeholder="Descriere"
+                       FontSize="18"
+                       WidthRequest="350"
+                       MinimumHeightRequest="100"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       TextColor="Black"
+                       FontFamily="LatoBold"/>
+                </Border>
+            </Grid>
+
+            <!-- Locatie Eveniment -->
+            <Grid>
+                <!-- Locatie Eveniment Border -->
+                <Border x:Name="EventLocationBorder"
+                     x:FieldModifier="public"
+                     BackgroundColor="Transparent"
+                     Stroke="Black"
+                     StrokeShape="RoundRectangle 5"
+                     VerticalOptions="Center"
+                     HorizontalOptions="Center">
+                    <Border.Padding>
+                        <OnPlatform x:TypeArguments="Thickness">
+                            <On Platform="Android"
+                             Value="10, 0, 10, 0"/>
+                        </OnPlatform>
+                    </Border.Padding>
+                    <!-- Locatie Eveniment Entry -->
+                    <Entry x:Name="LocatieEntry"
+                       Placeholder="Locatie"
+                       ClearButtonVisibility="WhileEditing"
+                       FontSize="18"
+                       WidthRequest="350"
+                       HeightRequest="50"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       TextColor="Black"
+                       FontFamily="LatoBold"/>
+                </Border>
+            </Grid>
+
+            <HorizontalStackLayout HorizontalOptions="CenterAndExpand" Spacing="50">
+                <!-- Data Eveniment -->
+                <Grid>
+                    <!-- Data Eveniment Border -->
+                    <Border x:Name="EventDateBorder"
+                            x:FieldModifier="public"
+                            BackgroundColor="Transparent"
+                            Stroke="Black"
+                            StrokeShape="RoundRectangle 5"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Center">
+                        <Border.Padding>
+                            <OnPlatform x:TypeArguments="Thickness">
+                                <On Platform="Android"
+                                    Value="10, 0, 10, 0"/>
+                            </OnPlatform>
+                        </Border.Padding>
+                        <DatePicker x:Name="DatePickerData"
+                                    FontSize="18"
+                                    Margin="0,10"
+                                    HorizontalOptions="FillAndExpand"/>
+                    </Border>
+                </Grid>
+
+                <!-- Ora Eveniment -->
+                <Grid>
+                    <!-- Ora Eveniment Border -->
+                    <Border x:Name="EventTimeBorder"
+                            x:FieldModifier="public"
+                            BackgroundColor="Transparent"
+                            Stroke="Black"
+                            StrokeShape="RoundRectangle 5"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Center">
+                        <Border.Padding>
+                            <OnPlatform x:TypeArguments="Thickness">
+                                <On Platform="Android"
+                                    Value="10, 0, 10, 0"/>
+                            </OnPlatform>
+                        </Border.Padding>
+                        <TimePicker x:Name="OraTimePicker"
+                                    FontSize="18"
+                                    Margin="0,10"
+                                    HorizontalOptions="FillAndExpand"/>
+                    </Border>
+                </Grid>
+            </HorizontalStackLayout>
+
+            <!-- Numar de membri (Nelimitat/Limitat) -->
+            <Grid>
+                <Border x:Name="MemberLimitBorder"
+                      x:FieldModifier="public"
+                      BackgroundColor="Transparent"
+                      Stroke="Black"
+                      StrokeShape="RoundRectangle 5"
+                      VerticalOptions="Center"
+                      HorizontalOptions="Center">
+                    <Border.Padding>
+                        <OnPlatform x:TypeArguments="Thickness">
+                            <On Platform="Android"
+                             Value="10, 0, 10, 0"/>
+                        </OnPlatform>
+                    </Border.Padding>
+                    <Picker x:Name="MemberLimitPicker"
+                        SelectedIndexChanged="OnMemberLimitChanged"
+                        FontSize="18"
+                        Margin="0,10"
+                        WidthRequest="100"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        HorizontalTextAlignment="Center">
+                        <Picker.SelectedItem>
+                            <x:String>Nelimitat</x:String>
+                        </Picker.SelectedItem>
+                        <Picker.Items>
+                            <x:String>Nelimitat</x:String>
+                            <x:String>Limitat</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </Border>
+            </Grid>
+
+            <!-- Numar Maxim de Membri -->
+            <Grid>
+                <Border x:Name="MaxMembersBorder"
+                        x:FieldModifier="public"
+                        BackgroundColor="Transparent"
+                        Stroke="Black"
+                        StrokeShape="RoundRectangle 5"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Center"
+                        IsVisible="False">
+                    <Border.Padding>
+                        <OnPlatform x:TypeArguments="Thickness">
+                            <On Platform="Android"
+                                Value="10, 0, 10, 0"/>
+                        </OnPlatform>
+                    </Border.Padding>
+                    <Entry x:Name="MaxMembersEntry"
+                           Placeholder="Număr maxim de membri"
+                           IsVisible="False"
+                           FontSize="18"
+                           Margin="0,10"
+                           Keyboard="Numeric"
+                           WidthRequest="350"
+                           HorizontalOptions="FillAndExpand"/>
+                </Border>
+            </Grid>
+
+            <!-- Incarcare Poze -->
+            <Button Text="Incarca Imagine"
+                Clicked="OnUploadImageClicked"
+                FontSize="18"
+                CornerRadius="10"
+                BackgroundColor="#30a785"
+                TextColor="White"
+                WidthRequest="225"
+                HeightRequest="50"
+                FontFamily="LatoBold"
+                HorizontalOptions="CenterAndExpand"/>
+            <Image x:Name="EventImage" 
+                   BackgroundColor="LightGray"
+                   HorizontalOptions="Center"
+                   WidthRequest="300"
+                   HeightRequest="180"
+                   Aspect="AspectFill"/>
+
+            <!-- Buton Salvare Modificari Eveniment -->
+            <Button Text="Salveaza Modificari"
+                Clicked="OnSalveazaModificariClicked"
+                FontSize="18"
+                CornerRadius="10"
+                BackgroundColor="#30a785"
+                TextColor="White"
+                WidthRequest="225"
+                HeightRequest="50"
+                FontFamily="LatoBold"
+                HorizontalOptions="CenterAndExpand"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

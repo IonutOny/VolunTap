@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VolunTap.Navigation.Activitati"
+             Title="Activitati">
+    <ScrollView>
+        <VerticalStackLayout>
+            <Label 
+                Text="Activitati"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" 
+                x:Name="Titlu"
+                FontFamily="LatoBold"
+                IsVisible="False"/>
+            <!-- Buton Creare Eveniment -->
+            <Button x:Name="CreeazaEvenimentButton" 
+                Text="Creeaza Eveniment" 
+                Clicked="OnCreeazaEvenimentClicked"
+                IsVisible="False"
+                FontFamily="LatoBold"
+                BackgroundColor="#30a785"
+                HeightRequest="50"
+                WidthRequest="200"
+                CornerRadius="10"
+                Margin="5"/>
+            <!-- Taburi -->
+            <Picker x:Name="TabPicker" 
+                SelectedIndexChanged="OnTabChanged"
+                IsVisible="False"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                FontFamily="LatoBold"/>
+            <!-- Loader -->
+            <ActivityIndicator x:Name="loadingIndicator"
+                IsRunning="False" 
+                IsVisible="False"
+                VerticalOptions="CenterAndExpand"
+                HorizontalOptions="CenterAndExpand" 
+                Color="#30a785"
+                WidthRequest="150"
+                HeightRequest="150"/>
+            <Label x:Name="loadingText"
+                Text="Se incarca, te rugam sa astepti..."
+                FontSize="18"
+                HorizontalOptions="CenterAndExpand"
+                VerticalOptions="CenterAndExpand" 
+                Padding="0,10,0,0"/>
+            <!-- Lista Evenimentelor -->
+            <ListView x:Name="ActiveEventsCollection"
+                ItemTapped="OnEventTapped"
+                SeparatorVisibility="None"
+                HasUnevenRows="True">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Border Margin="10" BackgroundColor="Transparent" Stroke="LightGray" StrokeShape="RoundRectangle 10">
+                                <StackLayout HorizontalOptions="Start" VerticalOptions="StartAndExpand" Spacing="5">
+                                    <Label Text="{Binding Title}" FontSize="20" Margin="5,5,5,0"/>
+                                    <Label Text="{Binding Location}" FontSize="16" Margin="5,0,5,0"/>
+                                    <Label Text="{Binding FormattedDateTime}" FontSize="13" Margin="5,0,5,5"/>
+                                </StackLayout>
+                            </Border>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

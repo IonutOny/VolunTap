@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VolunTap.Navigation.EventDetailsPage"
+             Title="EventDetailsPage">
+
+    <ScrollView>
+        <VerticalStackLayout>
+            <ActivityIndicator x:Name="loadingIndicator"
+                   IsRunning="True"
+                   IsVisible="True"
+                   VerticalOptions="CenterAndExpand"
+                   HorizontalOptions="CenterAndExpand" 
+                   Color="#30a785"
+                   WidthRequest="150"
+                   HeightRequest="150"/>
+            <Label x:Name="LoadingLabel"
+               Text="Datele evenimentului se incarca..."
+               FontSize="16"
+               VerticalOptions="CenterAndExpand"
+               HorizontalOptions="CenterAndExpand"
+               FontAttributes="Bold"
+               TextColor="#30a785"/>
+            <VerticalStackLayout x:Name="PageContent">
+                <CarouselView x:Name="ImagesCarousel"
+              HeightRequest="300"
+              WidthRequest="350"
+              HorizontalOptions="Center"
+              Margin="0,25,0,0"
+              IndicatorView="{x:Reference ImagesIndicator}">
+                    <CarouselView.ItemTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding .}" Aspect="AspectFit"/>
+                        </DataTemplate>
+                    </CarouselView.ItemTemplate>
+                </CarouselView>
+                <IndicatorView x:Name="ImagesIndicator" IndicatorColor="#444444" SelectedIndicatorColor="#30a785" HorizontalOptions="Center" />
+
+                <Label
+                x:Name="EventTitle"
+                FontSize="28"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                FontFamily="LatoBold"
+                TextColor="#222222"
+                Margin="15,5,15,0"
+                LineHeight="1.1"
+                HorizontalTextAlignment="Center"/>
+                <Label
+                x:Name="EventDescription"
+                FontSize="16"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                FontFamily="LatoBold"
+                TextColor="#444444"
+                Margin="15,10,15,0"
+                LineHeight="1.4"
+                HorizontalTextAlignment="Center"/>
+                <Label
+                x:Name="EventLocation"
+                FontSize="16"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                FontFamily="LatoBold"
+                TextColor="#444444"
+                Margin="15,10,15,0"
+                LineHeight="1.4"
+                HorizontalTextAlignment="Center"/>
+                <Label
+                x:Name="MemberLimitLabel"
+                FontSize="16"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                FontFamily="LatoBold"
+                TextColor="#444444"
+                Margin="15,10,15,0"
+                LineHeight="1.4"/>
+                <Label
+                x:Name="EventDateLabel"
+                FontSize="16"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                FontFamily="LatoBold"
+                TextColor="#444444"
+                Margin="15,10,15,0"
+                LineHeight="1.4"/>
+                <Label
+                x:Name="EventTimeLabel"
+                FontSize="16"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                FontFamily="LatoBold"
+                TextColor="#444444"
+                Margin="15,10,15,0"
+                LineHeight="1.4"/>
+                <Button
+                x:Name="ButonParticipa"
+                IsVisible="False"
+                Text="Participa"
+                WidthRequest="200"
+                HeightRequest="50"
+                Clicked="OnParticipaClicked"
+                BackgroundColor="#30a785"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                HorizontalOptions="Center"
+                Margin="0,10,0,0"/>
+                <Button
+                x:Name="ButonRenunta"
+                IsVisible="False"
+                Text="Renunta"
+                WidthRequest="200"
+                HeightRequest="50"
+                Clicked="OnRenuntaClicked"
+                BackgroundColor="Red"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                HorizontalOptions="Center"
+                Margin="0,10,0,0"/>
+                <HorizontalStackLayout Spacing="15" Margin="0, 10, 0, 0" HorizontalOptions="Center">
+                    <Button 
+                x:Name="ButonModificaEveniment" 
+                IsVisible="False" 
+                Text="Modifica Eveniment" 
+                WidthRequest="150"
+                HeightRequest="50"
+                Clicked="OnModificaEvenimentClicked"
+                BackgroundColor="#FF8C42"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="10"/>
+                    <Button 
+                x:Name="ButonIncheieEveniment" 
+                IsVisible="False" 
+                Text="Incheie Eveniment" 
+                WidthRequest="150"
+                HeightRequest="50"
+                Clicked="OnIncheieEvenimentClicked"
+                BackgroundColor="#A23E48" 
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="10"/>
+                </HorizontalStackLayout>
+                <Label x:Name="LabelLimitaAtinsa"
+                   Text="S-a atins limita de membri."
+                   TextColor="Red"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   IsVisible="False"/>
+
+                <Label
+                Text="Acest eveniment s-a terminat!"
+                x:Name="labelStatusEveniment"
+                FontSize="16"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                FontFamily="LatoBold"
+                TextColor="#444444"
+                Margin="15,10,15,0"
+                LineHeight="1.4"/>
+
+                <Label Text="Istoric Eveniment" FontAttributes="Bold" FontSize="18" Margin="15,20,0,0" TextColor="#222" HorizontalTextAlignment="Center"/>
+                <CollectionView x:Name="EventHistoryList" Margin="15,0,15,10">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding}" FontSize="14" TextColor="#444" Margin="0,5,0,0"/>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

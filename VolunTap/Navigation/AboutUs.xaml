@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
+             x:Class="VolunTap.Navigation.AboutUs"
+             Title="AboutUs">
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <Border Background="Transparent"
+                    Stroke="Transparent"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Start">
+                <Border.Shadow>
+                    <Shadow Brush="Black"
+                            Opacity="0.35"
+                            Offset="5,5"
+                            Radius="10"/>
+                </Border.Shadow>
+                <Image Source="logopng.png"
+                       HeightRequest="130"
+                       WidthRequest="130"
+                       Aspect="AspectFit"/>
+            </Border>
+
+
+            <Label Text="Despre VolunTap"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="VolunTap este o aplicatie dedicata promovarii voluntariatului in comunitate, oferind o platforma moderna si transparenta unde utilizatorii pot participa activ la evenimente si actiuni sociale."
+                   FontSize="16"
+                   LineBreakMode="WordWrap" />
+
+            <Label Text="Scopul nostru este de a facilita conectarea dintre organizatori si voluntari, oferind functionalitati intuitive pentru gestionarea evenimentelor, participare si comunicare directa, totul intr-un cadru transparent si usor de folosit."
+                   FontSize="16"
+                   LineBreakMode="WordWrap" />
+
+            <Label Text="Contact"
+                   FontSize="20"
+                   FontAttributes="Bold" 
+                   HorizontalTextAlignment="Center"/>
+
+            <Label Text="Nume: Ionuț-George Zidaru" FontSize="16" HorizontalTextAlignment="Center"/>
+            <Label Text="Email: zidaruionut2002@gmail.com" FontSize="16" HorizontalTextAlignment="Center"/>
+            <Label Text="Telefon: +40 728 436 112" FontSize="16" HorizontalTextAlignment="Center"/>
+            <Label Text="Locatie: Mioveni, Argeș, România" FontSize="16" HorizontalTextAlignment="Center"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

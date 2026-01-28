@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="VolunTap.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:VolunTap.Navigation"
+    Shell.FlyoutBehavior="Flyout"
+    Title="VolunTap"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarTitleColor="#30a785"
+    Shell.TabBarForegroundColor="#30a785">
+
+    <!--<ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" 
+        Shell.NavBarIsVisible="False"
+        />-->
+    <!-- Rute pentru paginile care nu folosesc TabBar -->
+    <ShellContent Route="LoginPage" ContentTemplate="{DataTemplate local:Login}" />
+    <ShellContent Route="RegisterPage" ContentTemplate="{DataTemplate local:Register}" />
+    <ShellContent Route="ConfirmRegisterPage" ContentTemplate="{DataTemplate local:ConfirmRegister}" />
+    <ShellContent Route="PasswordRecoveryPage" ContentTemplate="{DataTemplate local:PasswordRecovery}" />
+    <ShellContent Route="AdminAwaitingUsersPage" ContentTemplate="{DataTemplate local:AdminAwaitingUsersPage}" />
+    <ShellContent Route="CreareEvenimentPage" ContentTemplate="{DataTemplate local:CreareEveniment}" />
+    <ShellContent Route="ModificaEvenimentPage" ContentTemplate="{DataTemplate local:ModificaEveniment}" />
+    <ShellContent Route="EventDetailsPage" ContentTemplate="{DataTemplate local:EventDetailsPage}" />
+
+    <!-- TabBar pentru paginile principale -->
+    <TabBar>
+        <ShellContent Title="About Us"
+                      Icon="aboutus.svg"
+                      Route="AboutUsPage"
+                      ContentTemplate="{DataTemplate local:AboutUs}" />
+        <ShellContent Title="Scan QR"
+                      Icon="scanqr.svg"
+                      Route="ScanQRPage"
+                      ContentTemplate="{DataTemplate local:ScanQR}" />
+        <ShellContent Title="Activitati"
+                      Icon="activitati.svg"
+                      Route="ActivitatiPage"
+                      ContentTemplate="{DataTemplate local:Activitati}" />
+        <ShellContent Title="Asistenta"
+                      Icon="asistenta.svg"
+                      Route="AsistentaPage"
+                      ContentTemplate="{DataTemplate local:Asistenta}" />
+        <ShellContent Title="Contul Meu"
+                      Icon="contulmeu.svg"
+                      Route="ContulMeuPage"
+                      ContentTemplate="{DataTemplate local:ContulMeu}" />
+    </TabBar>
+</Shell>

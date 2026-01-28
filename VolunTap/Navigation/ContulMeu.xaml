@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VolunTap.Navigation.ContulMeu"
+             Title="ContulMeu">
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+            <!-- Imaginea de profil -->
+            <Image x:Name="ProfileImage" 
+                   HeightRequest="125" 
+                   WidthRequest="125" 
+                   Aspect="AspectFill" 
+                   BackgroundColor="Transparent" 
+                   Margin="0, 15, 0, 0">
+                <Image.Clip>
+                    <EllipseGeometry 
+                        Center="62.5, 62.5"
+                        RadiusX="62.5"
+                        RadiusY="62.5"/>
+                </Image.Clip>
+            </Image>
+
+            <!-- Detalii utilizator -->
+            <Grid ColumnDefinitions="*,*"
+                  HorizontalOptions="Center"
+                  VerticalOptions="CenterAndExpand">
+                <!-- Entry pentru Prenume -->
+                <Grid Grid.Column="0" Margin="0, 0, 10, 0">
+                    <Border x:Name="FirstNameBorder"
+                            x:FieldModifier="public"
+                            BackgroundColor="#f9f9f9"
+                            Stroke="#e0e0e0"
+                            StrokeShape="RoundRectangle 10"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Center"
+                            WidthRequest="155"
+                            HeightRequest="50">
+                        <Border.Padding>
+                            <OnPlatform x:TypeArguments="Thickness">
+                                <On Platform="Android"
+                                    Value="10, 0, 10 ,0"/>
+                            </OnPlatform>
+                        </Border.Padding>
+                        <Entry x:Name="FirstNameEntry" 
+                           Placeholder="Prenume"
+                           FontSize="16"
+                           FontFamily="LatoBold"
+                           TextColor="Black"
+                           HeightRequest="50"
+                           WidthRequest="135"
+                           ClearButtonVisibility="Never"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           MaxLength="50"
+                           HorizontalTextAlignment="Center"/>
+                    </Border>
+                </Grid>
+                <!-- Entry pentru Nume -->
+                <Grid Grid.Column="1" Margin="10, 0, 0, 0">
+                    <Border x:Name="LastNameBorder"
+                             x:FieldModifier="public"
+                             BackgroundColor="#f9f9f9"
+                             Stroke="#e0e0e0"
+                             StrokeShape="RoundRectangle 10"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             WidthRequest="155"
+                             HeightRequest="50">
+                        <Border.Padding>
+                            <OnPlatform x:TypeArguments="Thickness">
+                                <On Platform="Android"
+                     Value="10, 0, 10 ,0"/>
+                            </OnPlatform>
+                        </Border.Padding>
+                        <Entry x:Name="LastNameEntry" 
+                           Placeholder="Nume" 
+                           FontSize="16"
+                           FontFamily="LatoBold"
+                           TextColor="Black"
+                           HeightRequest="50"
+                           WidthRequest="135"
+                           ClearButtonVisibility="Never"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           MaxLength="50"
+                           HorizontalTextAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Grid>
+            <Grid ColumnDefinitions="*,*"
+                  HorizontalOptions="Center"
+                  VerticalOptions="CenterAndExpand">
+                <!-- DataPicker pentru Data Nastere -->
+                <Grid Grid.Column="0" Margin="0,0,10,0">
+                    <Border x:Name="BirthdayBorder"
+                             x:FieldModifier="public"
+                             BackgroundColor="#f9f9f9"
+                             Stroke="#e0e0e0"
+                             StrokeShape="RoundRectangle 10"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             WidthRequest="155"
+                             HeightRequest="50">
+                        <Border.Padding>
+                            <OnPlatform x:TypeArguments="Thickness">
+                                <On Platform="Android"
+                     Value="10, 0, 10 ,0"/>
+                            </OnPlatform>
+                        </Border.Padding>
+                        <Grid HorizontalOptions="Center">
+                            <DatePicker x:Name="BirthDatePicker"
+                        MinimumDate="1950-01-01"
+                        MaximumDate="2025-12-31"
+                        FontSize="16"
+                        FontFamily="LatoBold"
+                        HeightRequest="50"
+                        WidthRequest="95"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Format="dd/MM/yyyy"
+                        />
+                        </Grid>
+                    </Border>
+                </Grid>
+                <!-- Picker pentru Gender -->
+                <Grid Grid.Column="1" Margin="10,0,0,0">
+                    <Border x:Name="GenderBorder"
+                             x:FieldModifier="public"
+                             BackgroundColor="#f9f9f9"
+                             Stroke="#e0e0e0"
+                             StrokeShape="RoundRectangle 10"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             WidthRequest="155"
+                             HeightRequest="50">
+                        <Border.Padding>
+                            <OnPlatform x:TypeArguments="Thickness">
+                                <On Platform="Android"
+                                Value="10, 0, 10 ,0"/>
+                            </OnPlatform>
+                        </Border.Padding>
+                        <Picker x:Name="GenderPicker"
+                            Title="Gen"
+                            FontSize="16"
+                            FontFamily="LatoBold"
+                            HeightRequest="50"
+                            WidthRequest="135"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            HorizontalTextAlignment="Center">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Masculin</x:String>
+                                    <x:String>Feminin</x:String>
+                                    <x:String>Altul</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </Border>
+                </Grid>
+            </Grid>
+            <!-- Editor pentru Bio -->
+            <Grid>
+                <Border x:Name="BioBorder"
+                             x:FieldModifier="public"
+                             BackgroundColor="#f9f9f9"
+                             Stroke="#e0e0e0"
+                             StrokeShape="RoundRectangle 10"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             WidthRequest="330"
+                             HeightRequest="150">
+                    <Border.Padding>
+                        <OnPlatform x:TypeArguments="Thickness">
+                            <On Platform="Android"
+                     Value="10, 0, 10 ,0"/>
+                        </OnPlatform>
+                    </Border.Padding>
+                    <Editor x:Name="BioEditor" 
+                            Placeholder="Scrie o scurtă descriere despre tine..." 
+                            FontSize="16"
+                            FontFamily="LatoBold"
+                            HeightRequest="150"
+                            WidthRequest="310"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            MaxLength="225"
+                            IsSpellCheckEnabled="False"/>
+                </Border>
+            </Grid>
+            <!-- Butoane -->
+            <Grid ColumnDefinitions="*,*,*" HorizontalOptions="Center" VerticalOptions="CenterAndExpand">
+                <!--  Salvare -->
+                    <Button Text="Salvează" 
+                            Clicked="OnSaveProfileClicked" 
+                            BackgroundColor="#30a785" 
+                            TextColor="White" 
+                            Grid.Column="0"
+                            HeightRequest="55"
+                            WidthRequest="100"
+                            Margin="0, 0, 5, 0"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            FontSize="14"
+                            FontFamily="LatoBold"/>
+
+                <Button Text="Schimbă imaginea" 
+                            Clicked="OnChangeImageClicked" 
+                            Grid.Column="1"
+                            HeightRequest="55"
+                            WidthRequest="100"
+                            Margin="5, 0, 5, 0" 
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            LineBreakMode="WordWrap"
+                            FontSize="14"
+                            FontFamily="LatoBold"/>
+
+
+                <Button 
+                    Text="Logout" 
+                    Clicked="OnLogoutClicked" 
+                    BackgroundColor="Red" 
+                    TextColor="White" 
+                    CornerRadius="10"
+                    HeightRequest="55" 
+                    WidthRequest="100"
+                    Grid.Column="2"
+                    Margin="5, 0, 0, 0"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    FontSize="14"
+                    FontFamily="LatoBold"/>
+            </Grid>
+            <!-- Butoane diferite in functie de useri -->
+            <Grid ColumnDefinitions="*,*,*" HorizontalOptions="Center" VerticalOptions="CenterAndExpand">
+                <!-- Buton pentru admin (Awaiting Users) -->
+                <Button x:Name="AwaitingUsersButton" 
+                        Text="Awaiting Users"
+                        IsVisible="False"
+                        Clicked="OnAwaitingUsersClicked"
+                        BackgroundColor="#30a785"
+                        TextColor="White"
+                        Grid.Column="0"
+                        HeightRequest="55"
+                        WidthRequest="300"
+                        Margin="0, 0, 5, 0"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        FontSize="14"
+                        FontFamily="LatoBold"/>
+
+                <!-- Buton pentru user (Aplica pentru Organizator) -->
+                <Button x:Name="AplicaOrganizatorButton"
+                        Text="Aplica pentru Organizator"
+                        IsVisible="False"
+                        Clicked="OnAplicaOrganizatorClicked"
+                        BackgroundColor="#30a785"
+                        TextColor="White"
+                        Grid.Column="1"
+                        HeightRequest="55"
+                        WidthRequest="300"
+                        Margin="5, 0, 5, 0"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        FontSize="14"
+                        FontFamily="LatoBold"/>
+
+                <!-- Buton pentru organizator (Renunta la Organizator) -->
+                <Button x:Name="RenuntaOrganizatorButton"
+                        Text="Renunta la Organizator"
+                        IsVisible="False"
+                        Clicked="OnRenuntaOrganizatorClicked"
+                        BackgroundColor="#f44336"
+                        TextColor="White"
+                        Grid.Column="2"
+                        HeightRequest="55"
+                        WidthRequest="300"
+                        Margin="5, 0, 0, 0"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        FontSize="14"
+                        FontFamily="LatoBold"/>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

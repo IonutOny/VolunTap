@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VolunTap.Navigation.Register"
+             Title="Already have an account?">
+    <ScrollView x:Name="MainScrollView">
+        <VerticalStackLayout Spacing="15" VerticalOptions="FillAndExpand">
+            <!-- Background Image -->
+            <Grid Padding="0" VerticalOptions="Start" HorizontalOptions="FillAndExpand">
+                <Image Aspect="AspectFill" Source="bgtest2.png" HeightRequest="125"/>
+                <Grid BackgroundColor="#30a785" Opacity="0.5"/>
+                <Grid ColumnDefinitions="Auto,Auto" HorizontalOptions="Center" VerticalOptions="Center">
+                    <!-- Logo Icon -->
+                    <Border Background="Transparent"
+                            Stroke="Transparent">
+                        <Border.Shadow>
+                            <Shadow Brush="Black"
+                                    Opacity="0.35"
+                                    Offset="5,5"
+                                    Radius="10"/>
+                        </Border.Shadow>
+                        <Image Aspect="AspectFit"
+                       HeightRequest="120"
+                       Source="logopng.png"
+                       Grid.Column="0"/>
+                    </Border>
+                </Grid>
+            </Grid>
+            <Grid Grid.Row="1">
+                <RoundRectangle
+                    Margin="-5, -30, -5, -2"
+                    CornerRadius="30,30,0,0"
+                    Fill="White"
+                    />
+                <VerticalStackLayout Margin="30, 0, 30, 0" Spacing="15">
+                    <Label 
+                        Text="Înregistrare"
+                        FontFamily="LatoBold"
+                        FontSize="16"
+                        FontAttributes="Bold" />
+                    <!-- Camp Username -->
+                    <Grid>
+                        <!-- Username Border -->
+                        <Border x:Name="UsernameBorder"
+                        x:FieldModifier="public"
+                        BackgroundColor="Transparent"
+                        Stroke="Black"
+                        StrokeShape="RoundRectangle 5"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Center">
+                            <Border.Padding>
+                                <OnPlatform x:TypeArguments="Thickness">
+                                    <On Platform="Android"
+                                 Value="10, 0, 10, 0"/>
+                                </OnPlatform>
+                            </Border.Padding>
+                            <!-- Username Entry -->
+                            <Entry x:Name="UsernameEntry"
+                                   Placeholder="Username"
+                                   ClearButtonVisibility="WhileEditing"
+                                   Focused="OnUsernameFocused" 
+                                   Unfocused="OnUsernameUnfocused" 
+                                   TextChanged="OnUsernameTextChanged"
+                                   FontSize="18"
+                                   HeightRequest="50"
+                                   WidthRequest="300"
+                                   BackgroundColor="#f5f5f5"
+                                   TextColor="Black"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   FontFamily="LatoBold"
+                                   />
+                        </Border>
+                    </Grid>
+                    <!-- Username Rules -->
+                    <Grid x:Name="UsernameRules"
+                          IsVisible="False" 
+                          HorizontalOptions="Center" 
+                          VerticalOptions="Center" 
+                          Margin="-15, -10, 0, 0">
+                        <Label x:Name="UsernameRule" 
+                               Text="Username must have at least 5 characters"
+                               WidthRequest="300"
+                               TextColor="Gray" FontAttributes="None"
+                               FontFamily="LatoBold"/>
+                    </Grid>
+
+                    <!-- Camp Password -->
+                    <Grid>
+                        <!-- Password Border -->
+                        <Border x:Name="PasswordBorder"
+                        x:FieldModifier="public"
+                        BackgroundColor="Transparent"
+                        Stroke="Black"
+                        StrokeShape="RoundRectangle 5"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Center">
+                            <Border.Padding>
+                                <OnPlatform x:TypeArguments="Thickness">
+                                    <On Platform="Android"
+                                        Value="10, 0, 10, 0"/>
+                                </OnPlatform>
+                            </Border.Padding>
+                            <!-- Password Entry -->
+                            <Grid>
+                                <Entry x:Name="PasswordEntry" 
+                                       Placeholder="Password" 
+                                       IsPassword="True" 
+                                       Focused="OnPasswordFocused" 
+                                       Unfocused="OnPasswordUnfocused" 
+                                       TextChanged="OnPasswordTextChanged"
+                                       FontSize="18"
+                                       FontFamily="LatoBold"
+                                       BackgroundColor="#f5f5f5"
+                                       TextColor="Black"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"
+                                       WidthRequest="300"
+                                       HeightRequest="50"
+                                       IsTextPredictionEnabled="False"
+                                       Keyboard="Plain"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                    <!-- Password Rules -->
+                    <VerticalStackLayout x:Name="PasswordRules" 
+                                         IsVisible="False" 
+                                         HorizontalOptions="Center" 
+                                         VerticalOptions="Start"
+                                         Margin="-15, -10, 0, 0">
+                        <Label x:Name="PasswordRule1" 
+                               Text="Password must have at least 8 characters"
+                               TextColor="Gray" 
+                               FontAttributes="None" 
+                               WidthRequest="300" 
+                               FontFamily="LatoBold"/>
+                        <Label x:Name="PasswordRule2" 
+                               Text="Password must have one uppercase letter"
+                               TextColor="Gray" 
+                               FontAttributes="None" 
+                               WidthRequest="300" 
+                               FontFamily="LatoBold"/>
+                        <Label x:Name="PasswordRule3" 
+                               Text="Password must have one lowercase letter"
+                               TextColor="Gray"
+                               FontAttributes="None" 
+                               WidthRequest="300"
+                               FontFamily="LatoBold"/>
+                        <Label x:Name="PasswordRule4" 
+                               Text="Password must have one special character"
+                               TextColor="Gray"
+                               FontAttributes="None" 
+                               WidthRequest="300" 
+                               FontFamily="LatoBold"/>
+                        <Label x:Name="PasswordRule5" 
+                               Text="Password must have one digit"
+                               TextColor="Gray" 
+                               FontAttributes="None" 
+                               WidthRequest="300" 
+                               FontFamily="LatoBold"/>
+                    </VerticalStackLayout>
+
+                    <!-- Camp Confirm Password-->
+                    <Grid>
+                        <!-- Confirm Password Border -->
+                        <Border x:Name="ConfirmPasswordBorder"
+                              x:FieldModifier="public"
+                              BackgroundColor="Transparent"
+                              Stroke="Black"
+                              StrokeShape="RoundRectangle 5"
+                              VerticalOptions="Center"
+                              HorizontalOptions="Center">
+                            <Border.Padding>
+                                <OnPlatform x:TypeArguments="Thickness">
+                                    <On Platform="Android"
+                                        Value="10, 0, 10, 0"/>
+                                </OnPlatform>
+                            </Border.Padding>
+                            <!-- Confirm Password Entry -->
+                            <Grid>
+                                <Entry x:Name="ConfirmPasswordEntry" 
+                                       Placeholder="Confirm Password" 
+                                       IsPassword="True" 
+                                       Focused="OnConfirmPasswordFocused" 
+                                       Unfocused="OnConfirmPasswordUnfocused" 
+                                       TextChanged="OnConfirmPasswordTextChanged"
+                                       FontSize="18"
+                                       FontFamily="LatoBold"
+                                       BackgroundColor="#f5f5f5"
+                                       TextColor="Black"
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="Center"
+                                       WidthRequest="300"
+                                       HeightRequest="50"
+                                       IsTextPredictionEnabled="False"
+                                       Keyboard="Plain"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                    <VerticalStackLayout x:Name="ConfirmPasswordRules" 
+                                         IsVisible="False" 
+                                         HorizontalOptions="Center"
+                                         VerticalOptions="Start" 
+                                         Margin="-15, -10, 0, 0">
+                        <Label x:Name="ConfirmPasswordRule"
+                               Text="Password must match"
+                               TextColor="Gray" 
+                               FontAttributes="None"
+                               WidthRequest="300" 
+                               FontFamily="LatoBold"/>
+                    </VerticalStackLayout>
+
+                    <!-- Camp Email -->
+                    <Grid>
+                        <!-- Email Border -->
+                        <Border x:Name="EmailBorder"
+                             x:FieldModifier="public"
+                             BackgroundColor="Transparent"
+                             Stroke="Black"
+                             StrokeShape="RoundRectangle 5"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center">
+                            <Border.Padding>
+                                <OnPlatform x:TypeArguments="Thickness">
+                                    <On Platform="Android"
+                                Value="10, 0, 10, 0"/>
+                                </OnPlatform>
+                            </Border.Padding>
+                            <!-- Email Entry -->
+                            <Entry x:Name="EmailEntry" 
+                                   Placeholder="Email"
+                                   Keyboard="Email"
+                                   ClearButtonVisibility="WhileEditing"
+                                   Focused="OnEmailFocused" 
+                                   Unfocused="OnEmailUnfocused" 
+                                   TextChanged="OnEmailTextChanged" 
+                                   FontSize="18"
+                                   FontFamily="LatoBold"
+                                   BackgroundColor="#f5f5f5"
+                                   TextColor="Black"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center"
+                                   HeightRequest="50"
+                                   WidthRequest="300"/>
+                        </Border>
+                    </Grid>
+                    <VerticalStackLayout x:Name="EmailRules" 
+                                         IsVisible="False" 
+                                         HorizontalOptions="Center" 
+                                         VerticalOptions="Center" 
+                                         Margin="-15, -10, 0, 0">
+                        <Label x:Name="EmailRule" Text="Email must be valid"
+                               TextColor="Gray" 
+                               FontAttributes="None" 
+                               WidthRequest="300" 
+                               FontFamily="LatoBold"/>
+                    </VerticalStackLayout>
+
+                    <!-- Register Button -->
+                    <Button Text="Register" 
+                            Clicked="OnRegisterClicked" 
+                            x:Name="RegisterBtn"
+                            FontSize="18"
+                            CornerRadius="10"
+                            BackgroundColor="#30a785"
+                            TextColor="White"
+                            WidthRequest="300"
+                            HeightRequest="50"
+                            FontFamily="LatoBold"/>
+
+                    <!-- Text pentru înregistrare -->
+                    <Label  Text="Ai deja un cont?"
+                            FontFamily="LatoBold"                       
+                            FontSize="14"
+                            HorizontalOptions="Center" />
+                    <Label  Text="Conectează-te"
+                            FontSize="14"
+                            FontFamily="LatoBold"
+                            HorizontalOptions="Center"
+                            TextColor="Blue"
+                            FontAttributes="Bold"
+                            GestureRecognizers="{TapGestureRecognizer Tapped='ConnectAccount'}" />
+                </VerticalStackLayout>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
